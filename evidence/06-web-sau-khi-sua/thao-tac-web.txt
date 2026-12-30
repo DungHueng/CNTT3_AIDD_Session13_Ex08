@@ -1,0 +1,32 @@
+Thời điểm chạy: 2026-12-30T08:30:26.473Z
+Bước 1: đặt lịch đơn, Phòng Sen, 29/03/2027, 09:00-10:00
+   Ảnh: 01a-truoc-khi-bam-dat.png
+   Gửi: {"roomId":"1","owner":"Nam","title":"Lịch đơn của anh Minh","date":"2027-03-29","startTime":"09:00","endTime":"10:00"}
+   Nhận: HTTP 201 {"ok":true}
+   Thông báo trên web: Đã đặt phòng
+   Hộp thoại cảnh báo trùng tuần: KHÔNG hiện
+   Ảnh: 01b-ket-qua.png
+Bước 2: đặt lịch lặp hằng tuần, Phòng Sen, từ 22/03/2027, 4 tuần, 09:00-10:00
+   Ảnh: 02a-truoc-khi-bam-dat.png
+   Gửi: {"roomId":"1","owner":"Nam","title":"Lịch lặp của chị Hà","date":"2027-03-22","startTime":"09:00","endTime":"10:00","repeatWeekly":true,"weeks":4,"skipConflicts":false}
+   Nhận: HTTP 409 {"error":"Một số tuần đã có lịch đặt","partialConflict":true,"conflictDates":["2027-03-29"],"availableDates":["2027-03-22","2027-04-05","2027-04-12"]}
+   Thông báo trên web: (không có)
+   Hộp thoại cảnh báo trùng tuần: Trùng lịch một số tuần
+
+Các ngày sau đã có lịch đặt trong khung giờ 09:00–10:00:
+
+29/03/2027
+
+Còn 3 tuần trống. Bạn có muốn đặt các tuần còn trống không?
+
+Hủy thao tác
+Đặt các tuần còn trống
+   Ảnh: 02b-ket-qua.png
+Bước 3: bấm "Đặt các tuần còn trống"
+   Gửi: {"roomId":"1","owner":"Nam","title":"Lịch lặp của chị Hà","date":"2027-03-22","startTime":"09:00","endTime":"10:00","repeatWeekly":true,"weeks":4,"skipConflicts":true}
+   Nhận: HTTP 201 {"ok":true,"createdCount":3,"seriesId":"0d68121b-3c40-4f4e-bab4-928bbe4b0f05","dates":["2027-03-22","2027-04-05","2027-04-12"]}
+   Thông báo trên web: Đã đặt 3 buổi hằng tuần
+   Ảnh: 03-dat-cac-tuan-con-trong.png
+Bước 4: xem màn Lịch của tôi
+   Thẻ ngày 29/03: Lịch đơn của anh Minh / Phòng Sen / 29/03/2027 · 09:00–10:00 / Đã đặt / Hủy lịch
+   Ảnh: 04-lich-cua-toi.png

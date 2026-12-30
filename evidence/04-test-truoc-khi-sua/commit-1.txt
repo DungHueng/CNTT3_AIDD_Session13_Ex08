@@ -1,0 +1,8 @@
+commit dd50236a3e3671ce4956e3a416d36d173cdffb20
+Date: Wed Dec 30 15:29:50 2026 +0700
+
+    test: reproduce recurring booking overlap
+
+
+ tests/recurring-overlap.api.test.js | 109 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 109 insertions(+)

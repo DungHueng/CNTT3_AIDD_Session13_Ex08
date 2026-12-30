@@ -1,0 +1,21 @@
+commit eabbfb76054abc8b70c0ab0f4cc844320a7b45d4
+Date: Wed Dec 30 15:30:39 2026 +0700
+
+fix: prevent recurring booking overlaps
+
+The weekly loop checked the series start date for every week, so later weeks were never checked against existing bookings.
+
+
+diff --git a/server/index.js b/server/index.js
+index aff6aa3..21453c7 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -153,7 +153,7 @@ createServer(async (request, response) => {
+     const conflictDates = [];
+     const availableDates = [];
+     for (const candidateDate of candidateDates) {
+-      if (clashStmt.get(roomId, date, endTime, startTime)) {
++      if (clashStmt.get(roomId, candidateDate, endTime, startTime)) {
+         conflictDates.push(candidateDate);
+       } else {
+         availableDates.push(candidateDate);

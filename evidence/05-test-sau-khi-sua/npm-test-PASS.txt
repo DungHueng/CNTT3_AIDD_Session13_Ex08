@@ -1,0 +1,54 @@
+$ node --test
+▶ Booking API
+  ✔ creates a single booking and reflects it in bookings and room availability (46.1504ms)
+  ✔ rejects invalid booking payloads with 400 (12.8237ms)
+  ✔ rejects overlapping bookings in the same room but allows adjacent slots and other rooms (76.6244ms)
+  ✔ handles weekly recurring bookings and validation (31.0237ms)
+  ✔ cancels a booking by status and frees the slot for re-booking (86.3176ms)
+  ✔ cancels following occurrences in a weekly series (56.5355ms)
+  ✔ returns 404 when cancelling a non-existent booking (1.9378ms)
+  ✔ (1) allows cancelling a booking that starts in the future (52.7941ms)
+  ✔ (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (59.3741ms)
+  ✔ (3) cancelling following occurrences only cancels unstarted occurrences (27.0296ms)
+  ✔ returns 404 when rescheduling a non-existent booking (3.0622ms)
+  ✔ rejects invalid time ranges when rescheduling with 400 (20.5874ms)
+  ✔ rejects rescheduling a cancelled booking with 409 and keeps original times (29.0703ms)
+  ✔ rejects rescheduling a past or ongoing booking with 409 and keeps original times (41.4983ms)
+✔ Booking API (976.0737ms)
+▶ date helpers
+  ✔ formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (2.3493ms)
+  ✔ formatDateVN handles empty or non-ISO values gracefully (0.3036ms)
+  ✔ addDaysISO adds days across month and year boundaries (1.7746ms)
+  ✔ generateWeeklyDates returns weekly ISO dates for the given week count (0.8805ms)
+  ✔ isBookingNotStarted checks future date and same-day start time (0.1852ms)
+  ✔ isValidTimeRange validates HH:MM format and endTime > startTime (0.1818ms)
+  ✔ reads the current time as Vietnam time on any machine (0.1834ms)
+✔ date helpers (7.5255ms)
+▶ Recurring booking overlaps
+  ✔ reports the later week already taken by a single booking and books nothing yet (470.9991ms)
+  ✔ reports only the first week when only the first week is taken (339.4294ms)
+  ✔ reports a later week that overlaps only part of the time slot (215.0526ms)
+  ✔ reports the shared weeks of two recurring bookings (287.7622ms)
+  ✔ books only the free weeks after the user confirms, keeping the existing booking (265.0284ms)
+  ✔ refuses a series when every week is taken (279.0354ms)
+  ✔ refuses a single booking on any week of an existing series (224.1879ms)
+  ✔ books every week when nearby bookings do not overlap (238.2123ms)
+  ✔ ignores a cancelled booking when checking the weeks (224.6925ms)
+✔ Recurring booking overlaps (2547.7496ms)
+▶ Booking API safety
+  ✔ answers 400 and stays alive on broken JSON (19.2029ms)
+  ✔ rejects a title made of spaces only (4.5572ms)
+  ✔ rejects a date that does not exist (2.8129ms)
+  ✔ rejects a room that does not exist (3.4879ms)
+  ✔ moves a booking to a free time (51.0788ms)
+  ✔ refuses to move a booking onto another one (50.3114ms)
+✔ Booking API safety (528.27ms)
+ℹ tests 36
+ℹ suites 4
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2709.3161
+exit code: 0

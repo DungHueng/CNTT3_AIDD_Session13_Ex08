@@ -1,0 +1,30 @@
+Mỗi phép thử dùng các ngày riêng. Lịch lặp luôn 4 tuần, 09:00-10:00 nếu không ghi khác.
+
+T1 Đơn ở TUẦN 1 (03/05/2027), rồi lặp từ 03/05. Đúng ra: báo trùng một phần, còn 3 tuần trống
+   -> HTTP 409 {"error":"Tất cả các tuần được chọn đều đã có lịch đặt"}
+T2 Đơn ở TUẦN 3 (19/07/2027), rồi lặp từ 05/07. Đúng ra: báo trùng 19/07
+   -> HTTP 201 {"ok":true,"createdCount":4,"dates":["2027-07-05","2027-07-12","2027-07-19","2027-07-26"]}
+T3 Lặp từ 13/09/2027, rồi lặp khác từ 06/09. Đúng ra: báo trùng 13, 20, 27/09
+   -> HTTP 201 {"ok":true,"createdCount":4,"dates":["2027-09-06","2027-09-13","2027-09-20","2027-09-27"]}
+T4 Giao giờ một phần ở lịch đơn: có 09:00-10:00, đặt thêm 09:30-10:30 / 10:00-11:00 / phòng khác cùng giờ
+   giao một phần -> HTTP 409 {"error":"Phòng đã có người đặt trong giờ này"}
+   sát giờ       -> HTTP 201 {"ok":true}
+   phòng khác    -> HTTP 201 {"ok":true}
+T5 Lịch đơn đã hủy rồi đặt lại đúng giờ đó. Đúng ra: đặt được
+   -> HTTP 201 {"ok":true}
+
+find-overlaps.js trên database thử nghiệm:
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 5       │ 8        │ 1      │ '2027-07-19' │ '09:00-10:00' │ '09:00-10:00' │
+│ 1       │ 10      │ 15       │ 1      │ '2027-09-13' │ '09:00-10:00' │ '09:00-10:00' │
+│ 2       │ 11      │ 16       │ 1      │ '2027-09-20' │ '09:00-10:00' │ '09:00-10:00' │
+│ 3       │ 12      │ 17       │ 1      │ '2027-09-27' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+4 overlapping pair(s)
+
+Ngày sinh ra từ generateWeeklyDates(2027-03-22, 4) theo múi giờ máy (cột 2: độ lệch phút, getTimezoneOffset):
+UTC 0 2027-03-22 2027-03-29 2027-04-05 2027-04-12
+Asia/Ho_Chi_Minh -420 2027-03-22 2027-03-29 2027-04-05 2027-04-12
+America/Los_Angeles 480 2027-03-22 2027-03-29 2027-04-05 2027-04-12

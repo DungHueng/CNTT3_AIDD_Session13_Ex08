@@ -1,0 +1,4 @@
+Đặt lặp 3 tuần từ 05/04/2027, Phòng Sen, 09:00-10:00 (05/04 và 12/04 đã có lịch, 19/04 trống)
+Nhận: HTTP 409 {"error":"Một số tuần đã có lịch đặt","partialConflict":true,"conflictDates":["2027-04-05","2027-04-12"],"availableDates":["2027-04-19"]}
+Số lịch trước/sau: 8 8
+1 overlapping pair(s)

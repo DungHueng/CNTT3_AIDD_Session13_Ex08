@@ -1,0 +1,154 @@
+$ node --test
+▶ Booking API
+  ✔ creates a single booking and reflects it in bookings and room availability (21.1417ms)
+  ✔ rejects invalid booking payloads with 400 (11.5161ms)
+  ✔ rejects overlapping bookings in the same room but allows adjacent slots and other rooms (52.3531ms)
+  ✔ handles weekly recurring bookings and validation (14.878ms)
+  ✔ cancels a booking by status and frees the slot for re-booking (35.1359ms)
+  ✔ cancels following occurrences in a weekly series (29.0282ms)
+  ✔ returns 404 when cancelling a non-existent booking (1.5221ms)
+  ✔ (1) allows cancelling a booking that starts in the future (28.9148ms)
+  ✔ (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (30.7028ms)
+  ✔ (3) cancelling following occurrences only cancels unstarted occurrences (20.2913ms)
+  ✔ returns 404 when rescheduling a non-existent booking (1.3843ms)
+  ✔ rejects invalid time ranges when rescheduling with 400 (14.1583ms)
+  ✔ rejects rescheduling a cancelled booking with 409 and keeps original times (22.8278ms)
+  ✔ rejects rescheduling a past or ongoing booking with 409 and keeps original times (23.7811ms)
+✔ Booking API (550.7189ms)
+▶ date helpers
+  ✔ formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (2.1791ms)
+  ✔ formatDateVN handles empty or non-ISO values gracefully (0.1621ms)
+  ✔ addDaysISO adds days across month and year boundaries (1.4861ms)
+  ✔ generateWeeklyDates returns weekly ISO dates for the given week count (0.6825ms)
+  ✔ isBookingNotStarted checks future date and same-day start time (0.1667ms)
+  ✔ isValidTimeRange validates HH:MM format and endTime > startTime (0.2156ms)
+  ✔ reads the current time as Vietnam time on any machine (0.1994ms)
+✔ date helpers (6.374ms)
+▶ Recurring booking overlaps
+  ✖ reports the later week already taken by a single booking and books nothing yet (279.5831ms)
+  ✖ reports only the first week when only the first week is taken (194.186ms)
+  ✖ reports a later week that overlaps only part of the time slot (208.207ms)
+  ✖ reports the shared weeks of two recurring bookings (156.3326ms)
+  ✖ books only the free weeks after the user confirms, keeping the existing booking (210.8426ms)
+  ✔ refuses a series when every week is taken (203.4002ms)
+  ✔ refuses a single booking on any week of an existing series (206.2247ms)
+  ✔ books every week when nearby bookings do not overlap (176.506ms)
+  ✔ ignores a cancelled booking when checking the weeks (163.583ms)
+✖ Recurring booking overlaps (1800.7214ms)
+▶ Booking API safety
+  ✔ answers 400 and stays alive on broken JSON (12.7235ms)
+  ✔ rejects a title made of spaces only (3.2363ms)
+  ✔ rejects a date that does not exist (4.0152ms)
+  ✔ rejects a room that does not exist (3.5741ms)
+  ✔ moves a booking to a free time (35.594ms)
+  ✔ refuses to move a booking onto another one (27.5376ms)
+✔ Booking API safety (327.4071ms)
+ℹ tests 36
+ℹ suites 4
+ℹ pass 31
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1913.652
+
+✖ failing tests:
+
+test at tests\recurring-overlap.api.test.js:33:3
+✖ reports the later week already taken by a single booking and books nothing yet (279.5831ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at assertPartialConflict (file:///D:/AI-Driven/Session_13/ex08/app/tests/recurring-overlap.api.test.js:27:12)
+      at TestContext.<anonymous> (file:///D:/AI-Driven/Session_13/ex08/app/tests/recurring-overlap.api.test.js:36:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\recurring-overlap.api.test.js:41:3
+✖ reports only the first week when only the first week is taken (194.186ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at assertPartialConflict (file:///D:/AI-Driven/Session_13/ex08/app/tests/recurring-overlap.api.test.js:28:12)
+      at TestContext.<anonymous> (file:///D:/AI-Driven/Session_13/ex08/app/tests/recurring-overlap.api.test.js:44:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\recurring-overlap.api.test.js:48:3
+✖ reports a later week that overlaps only part of the time slot (208.207ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at assertPartialConflict (file:///D:/AI-Driven/Session_13/ex08/app/tests/recurring-overlap.api.test.js:27:12)
+      at TestContext.<anonymous> (file:///D:/AI-Driven/Session_13/ex08/app/tests/recurring-overlap.api.test.js:51:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\recurring-overlap.api.test.js:54:3
+✖ reports the shared weeks of two recurring bookings (156.3326ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at assertPartialConflict (file:///D:/AI-Driven/Session_13/ex08/app/tests/recurring-overlap.api.test.js:27:12)
+      at TestContext.<anonymous> (file:///D:/AI-Driven/Session_13/ex08/app/tests/recurring-overlap.api.test.js:57:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\recurring-overlap.api.test.js:60:3
+✖ books only the free weeks after the user confirms, keeping the existing booking (210.8426ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 3
+  
+      at TestContext.<anonymous> (file:///D:/AI-Driven/Session_13/ex08/app/tests/recurring-overlap.api.test.js:65:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit code: 1

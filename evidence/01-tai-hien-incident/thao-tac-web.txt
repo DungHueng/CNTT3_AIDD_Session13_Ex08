@@ -1,0 +1,22 @@
+Thời điểm chạy: 2026-12-30T08:26:43.074Z
+Bước 1: đặt lịch đơn, Phòng Sen, 29/03/2027, 09:00-10:00
+   Ảnh: 01a-truoc-khi-bam-dat.png
+   Gửi: {"roomId":"1","owner":"Nam","title":"Lịch đơn của anh Minh","date":"2027-03-29","startTime":"09:00","endTime":"10:00"}
+   Nhận: HTTP 201 {"ok":true}
+   Thông báo trên web: Đã đặt phòng
+   Hộp thoại cảnh báo trùng tuần: KHÔNG hiện
+   Ảnh: 01b-ket-qua.png
+Bước 2: đặt lịch lặp hằng tuần, Phòng Sen, từ 22/03/2027, 4 tuần, 09:00-10:00
+   Ảnh: 02a-truoc-khi-bam-dat.png
+   Gửi: {"roomId":"1","owner":"Nam","title":"Lịch lặp của chị Hà","date":"2027-03-22","startTime":"09:00","endTime":"10:00","repeatWeekly":true,"weeks":4,"skipConflicts":false}
+   Nhận: HTTP 201 {"ok":true,"createdCount":4,"seriesId":"fdb0c4e0-5c4e-44e2-a19a-c8db5025c76a","dates":["2027-03-22","2027-03-29","2027-04-05","2027-04-12"]}
+   Thông báo trên web: Đã đặt 4 buổi hằng tuần
+   Hộp thoại cảnh báo trùng tuần: KHÔNG hiện
+   Ảnh: 02b-ket-qua.png
+Bước 3: xem màn Phòng họp ngày 29/03/2027
+   Màn hình: Đặt phòng họp | Đặt phòng | Phòng họp | Lịch của tôi | Phòng họp | Ngày: 29/03/2027 | Phòng Sen | Sức chứa: 6 người | 09:00–10:00 đã đặt | 09:00–10:00 đã đặt | Đặt phòng này | Phòng Trúc | Sức chứa: 10 người | Còn trống cả ngày | Đặt phòng này | Phòng Mai | Sức chứa: 20 người | Còn trống cả ngày | Đặt phòng này
+   Ảnh: 03-phong-sen-29-03.png
+Bước 4: xem màn Lịch của tôi
+   Thẻ ngày 29/03: Lịch đơn của anh Minh / Phòng Sen / 29/03/2027 · 09:00–10:00 / Đã đặt / Hủy lịch
+                   Lịch lặp của chị Hà / Phòng Sen / 29/03/2027 · 09:00–10:00 / Đã đặt / Lặp hằng tuần / Hủy lịch
+   Ảnh: 04-lich-cua-toi.png
